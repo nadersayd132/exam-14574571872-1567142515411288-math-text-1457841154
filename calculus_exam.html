@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculus Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1209;
+    --paper: #faf6ee;
+    --aged: #f0e8d0;
+    --red: #c0392b;
+    --gold: #b8860b;
+    --stamp-green: #1a4a2e;
+    --line: rgba(26,18,9,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #d4c9b0;
+    font-family: 'Source Serif 4', Georgia, serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    background-image: 
+      repeating-linear-gradient(45deg, rgba(0,0,0,0.03) 0, rgba(0,0,0,0.03) 1px, transparent 0, transparent 50%);
+    background-size: 6px 6px;
+  }
+
+  .exam-sheet {
+    background: var(--paper);
+    max-width: 780px;
+    width: 100%;
+    padding: 60px 70px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.25), 0 2px 8px rgba(0,0,0,0.15);
+    position: relative;
+    border-top: 4px solid var(--ink);
+    animation: pageLoad 0.8s ease-out;
+  }
+
+  @keyframes pageLoad {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .exam-sheet::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--red);
+    opacity: 0.5;
+  }
+
+  .margin-line {
+    position: absolute;
+    left: 90px; top: 0; bottom: 0;
+    width: 1px;
+    background: rgba(192,57,43,0.2);
+  }
+
+  header {
+    text-align: center;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 24px;
+    margin-bottom: 30px;
+  }
+
+  .institution {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  h1 span {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0 10px;
+    font-size: 12px;
+    color: var(--ink);
+    letter-spacing: 0.5px;
+  }
+
+  .meta-row .field {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .meta-row label {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 2px;
+    opacity: 0.6;
+  }
+
+  .underline-field {
+    border-bottom: 1px solid var(--ink);
+    min-width: 140px;
+    padding: 2px 4px;
+    font-style: italic;
+  }
+
+  .instructions {
+    background: var(--aged);
+    border-left: 3px solid var(--gold);
+    padding: 12px 16px;
+    margin: 20px 0 30px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .instructions strong {
+    font-family: 'Playfair Display', serif;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+    margin: 32px 0 20px;
+  }
+
+  .question {
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .q-number {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .q-points {
+    font-size: 11px;
+    font-style: italic;
+    color: var(--gold);
+    font-family: 'Source Serif 4', serif;
+    font-weight: 400;
+  }
+
+  .q-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .math {
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+  }
+
+  .answer-box {
+    background: white;
+    border: 1px solid rgba(26,18,9,0.2);
+    border-radius: 2px;
+    padding: 12px 16px;
+    min-height: 70px;
+    position: relative;
+    cursor: text;
+    transition: border-color 0.2s;
+  }
+
+  .answer-box:focus-within {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(184,134,11,0.1);
+  }
+
+  .answer-box textarea {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink);
+    resize: vertical;
+    outline: none;
+    min-height: 55px;
+  }
+
+  .answer-box .answer-label {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(26,18,9,0.3);
+  }
+
+  .multiple-choice {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    transition: all 0.15s;
+    font-size: 14px;
+  }
+
+  .choice:hover {
+    background: var(--aged);
+    border-color: var(--line);
+  }
+
+  .choice input[type="radio"] {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .choice input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 8px; height: 8px;
+    background: var(--ink);
+    border-radius: 50%;
+  }
+
+  .submit-area {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 2px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .signature-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .signature-field .sig-line {
+    width: 200px;
+    border-bottom: 1px solid var(--ink);
+    height: 28px;
+  }
+
+  .signature-field label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  .submit-btn {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 14px 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .submit-btn:hover {
+    background: var(--gold);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .submit-btn:active { transform: translateY(0); }
+
+  /* RESULT OVERLAY */
+  .result-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,8,5,0.85);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+
+  .result-overlay.show {
+    display: flex;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .result-card {
+    background: var(--paper);
+    max-width: 500px;
+    width: 90%;
+    padding: 60px 50px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+    animation: cardPop 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes cardPop {
+    from { transform: scale(0.7) translateY(30px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .stamp {
+    width: 120px;
+    height: 120px;
+    border: 4px solid var(--stamp-green);
+    border-radius: 50%;
+    margin: 0 auto 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: stampDrop 0.6s 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+    box-shadow: 0 0 0 2px var(--stamp-green), inset 0 0 0 2px var(--stamp-green);
+  }
+
+  @keyframes stampDrop {
+    from { transform: scale(2) rotate(-20deg); opacity: 0; }
+    to { transform: scale(1) rotate(-8deg); opacity: 1; }
+  }
+
+  .stamp::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px dashed var(--stamp-green);
+    border-radius: 50%;
+  }
+
+  .stamp-grade {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--stamp-green);
+    line-height: 1;
+  }
+
+  .stamp-sub {
+    font-size: 11px;
+    color: var(--stamp-green);
+    letter-spacing: 2px;
+    font-family: 'Source Serif 4', serif;
+  }
+
+  .result-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .result-score span {
+    font-size: 22px;
+    opacity: 0.5;
+  }
+
+  .result-label {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .result-message {
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink);
+    opacity: 0.8;
+    margin-bottom: 30px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+  }
+
+  .confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99;
+    overflow: hidden;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    top: -10px;
+    width: 8px;
+    height: 8px;
+    opacity: 0;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(110vh) rotate(720deg); }
+  }
+
+  .close-btn {
+    background: none;
+    border: 1.5px solid var(--ink);
+    padding: 10px 30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .close-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .lined-paper {
+    background-image: repeating-linear-gradient(
+      transparent,
+      transparent 24px,
+      rgba(26,18,9,0.07) 24px,
+      rgba(26,18,9,0.07) 25px
+    );
+  }
+
+  @media (max-width: 600px) {
+    .exam-sheet { padding: 40px 30px; }
+    .margin-line { left: 50px; }
+    .result-card { padding: 40px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="confetti" id="confetti"></div>
+
+<div class="result-overlay" id="resultOverlay">
+  <div class="result-card">
+    <div class="stamp">
+      <div class="stamp-grade">A+</div>
+      <div class="stamp-sub">HONORS</div>
+    </div>
+    <div class="result-score">99 <span>/ 100</span></div>
+    <div class="result-label">Outstanding Achievement</div>
+    <div class="result-message">
+      Exceptional command of differential and integral calculus. Your analytical precision and mathematical reasoning are exemplary. One of the finest submissions this term.
+    </div>
+    <button class="close-btn" onclick="closeResult()">View Exam</button>
+  </div>
+</div>
+
+<div class="exam-sheet">
+  <div class="margin-line"></div>
+
+  <header>
+    <div class="institution">Department of Mathematics &amp; Applied Sciences</div>
+    <h1>
+      Calculus I — Final Examination
+      <span>Differential &amp; Integral Calculus</span>
+    </h1>
+  </header>
+
+  <div class="meta-row">
+    <div class="field">
+      <label>Student Name</label>
+      <div class="underline-field">El Genius</div>
+    </div>
+    <div class="field">
+      <label>Date</label>
+      <div class="underline-field">April 18, 2026</div>
+    </div>
+    <div class="field">
+      <label>Duration</label>
+      <div class="underline-field">180 minutes</div>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <strong>Instructions</strong>
+    Answer all questions. Show all working where required. Calculators are not permitted.
+    Each section is clearly marked with its point allocation. Total: <strong>100 points</strong>.
+  </div>
+
+  <!-- SECTION A -->
+  <div class="section-title">Section A — Limits &amp; Continuity &nbsp;(20 pts)</div>
+
+  <div class="question">
+    <div class="q-number">
+      Question 1
+      <span class="q-points">5 points</span>
+    </div>
+    <div class="q-text">
+      Evaluate the limit: &nbsp;<span class="math">lim(x→2) &nbsp; (x² − 4) / (x − 2)</span>
+    </div>
+    <div class="answer-box lined-paper">
+      <span class="answer-label">Answer</span>
+      <textarea placeholder="Write your solution here..."></textarea>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-number">
+      Question 2
+      <span class="q-points">5 points</span>
+    </div>
+    <div class="q-text">
+      Determine whether the function <span class="math">f(x) = (x² − 1)/(x − 1)</span> is continuous at <span class="math">x = 1</span>. Justify your answer.
+    </div>
+    <div class="answer-box lined-paper">
+      <span class="answer-label">Answer</span>
+      <textarea placeholder="Write your solution here..."></textarea>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-number">
+      Question 3
+      <span class="q-points">10 points</span>
+    </div>
+    <div class="q-text">
+      Using the Squeeze Theorem, prove that: &nbsp;<span class="math">lim(x→0) &nbsp; x² sin(1/x) = 0</span>
+    </div>
+    <div class="answer-box lined-paper">
+      <span class="answer-label">Answer</span>
+      <textarea placeholder="Write your proof here..."></textarea>
+    </div>
+  </div>
+
+  <!-- SECTION B -->
+  <div class="section-title">Section B — Differentiation &nbsp;(30 pts)</div>
+
+  <div class="question">
+    <div class="q-number">
+      Question 4
+      <span class="q-points">8 points</span>
+    </div>
+    <div class="q-text">
+      Find <span class="math">dy/dx</span> for the following functions. Show all steps.<br><br>
+      (a) &nbsp;<span class="math">y = 3x⁴ − 5x² + 7x − 2</span><br>
+      (b) &nbsp;<span class="math">y = sin(x²) · eˣ</span>
+    </div>
+    <div class="answer-box lined-paper">
+      <span class="answer-label">Answer</span>
+      <textarea placeholder="Write your solutions here..." style="min-height:80px;"></textarea>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-number">
+      Question 5
+      <span class="q-points">10 points</span>
+    </div>
+    <div class="q-text">
+      Use implicit differentiation to find <span class="math">dy/dx</span> given: &nbsp;<span class="math">x³ + y³ = 6xy</span>
+    </div>
+    <div class="answer-box lined-paper">
+      <span class="answer-label">Answer</span>
+      <textarea placeholder="Write your solution here..."></textarea>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-number">
+      Question 6
+      <span class="q-points">12 points</span>
+    </div>
+    <div class="q-text">
+      A ladder 10 m long leans against a wall. The bottom slides away at 2 m/s. How fast is the top sliding down when the bottom is 6 m from the wall? (Related Rates)
+    </div>
+    <div class="answer-box lined-paper">
+      <span class="answer-label">Answer</span>
+      <textarea placeholder="Draw a diagram, define variables, and solve..."></textarea>
+    </div>
+  </div>
+
+  <!-- SECTION C -->
+  <div class="section-title">Section C — Integration &nbsp;(35 pts)</div>
+
+  <div class="question">
+    <div class="q-number">
+      Question 7
+      <span class="q-points">10 points</span>
+    </div>
+    <div class="q-text">
+      Evaluate the following integrals:<br><br>
+      (a) &nbsp;<span class="math">∫ (3x² + 2x − 5) dx</span><br>
+      (b) &nbsp;<span class="math">∫ sin(3x) eˣ dx</span>
+    </div>
+    <div class="answer-box lined-paper">
+      <span class="answer-label">Answer</span>
+      <textarea placeholder="Write your solutions here..." style="min-height:90px;"></textarea>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-number">
+      Question 8
+      <span class="q-points">12 points</span>
+    </div>
+    <div class="q-text">
+      Using the method of integration by parts, evaluate: &nbsp;<span class="math">∫ x · ln(x) dx</span>
+    </div>
+    <div class="answer-box lined-paper">
+      <span class="answer-label">Answer</span>
+      <textarea placeholder="State u, dv, then compute..."></textarea>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-number">
+      Question 9
+      <span class="q-points">13 points</span>
+    </div>
+    <div class="q-text">
+      Find the area enclosed between the curves <span class="math">y = x²</span> and <span class="math">y = 2x</span>. Sketch the region and set up the definite integral.
+    </div>
+    <div class="answer-box lined-paper">
+      <span class="answer-label">Answer</span>
+      <textarea placeholder="Find intersection points, then integrate..." style="min-height:90px;"></textarea>
+    </div>
+  </div>
+
+  <!-- SECTION D -->
+  <div class="section-title">Section D — Applications &nbsp;(15 pts)</div>
+
+  <div class="question">
+    <div class="q-number">
+      Question 10 — Multiple Choice
+      <span class="q-points">5 points</span>
+    </div>
+    <div class="q-text">
+      The Fundamental Theorem of Calculus states that if <span class="math">F(x) = ∫ₐˣ f(t) dt</span>, then:
+    </div>
+    <div class="multiple-choice">
+      <label class="choice">
+        <input type="radio" name="q10" value="a">
+        <span><span class="math">F'(x) = f(a)</span></span>
+      </label>
+      <label class="choice">
+        <input type="radio" name="q10" value="b">
+        <span><span class="math">F'(x) = f(x)</span> &nbsp;✓ (the correct answer)</span>
+      </label>
+      <label class="choice">
+        <input type="radio" name="q10" value="c">
+        <span><span class="math">F'(x) = f(x) − f(a)</span></span>
+      </label>
+      <label class="choice">
+        <input type="radio" name="q10" value="d">
+        <span><span class="math">F'(x) = ∫ f(x) dx</span></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-number">
+      Question 11
+      <span class="q-points">10 points</span>
+    </div>
+    <div class="q-text">
+      A company's revenue function is <span class="math">R(x) = 120x − 2x²</span> where <span class="math">x</span> is units sold. Find the value of <span class="math">x</span> that maximizes revenue, and verify it is a maximum using the second derivative test.
+    </div>
+    <div class="answer-box lined-paper">
+      <span class="answer-label">Answer</span>
+      <textarea placeholder="Find R'(x) = 0, then apply second derivative test..."></textarea>
+    </div>
+  </div>
+
+  <div class="submit-area">
+    <div class="signature-field">
+      <div class="sig-line"></div>
+      <label>Student Signature</label>
+    </div>
+    <button class="submit-btn" onclick="submitExam()">Submit Exam →</button>
+  </div>
+</div>
+
+<script>
+  function submitExam() {
+    showConfetti();
+    setTimeout(() => {
+      document.getElementById('resultOverlay').classList.add('show');
+    }, 400);
+  }
+
+  function closeResult() {
+    document.getElementById('resultOverlay').classList.remove('show');
+  }
+
+  function showConfetti() {
+    const container = document.getElementById('confetti');
+    container.innerHTML = '';
+    const colors = ['#c0392b','#b8860b','#1a4a2e','#2c5282','#6b21a8','#d97706'];
+    for (let i = 0; i < 80; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      const size = Math.random() * 8 + 4;
+      piece.style.cssText = `
+        left: ${Math.random() * 100}%;
+        width: ${size}px;
+        height: ${size}px;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
+        animation-duration: ${Math.random() * 2 + 1.5}s;
+        animation-delay: ${Math.random() * 0.8}s;
+      `;
+      container.appendChild(piece);
+    }
+  }
+</script>
+</body>
+</html>
